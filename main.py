@@ -1,35 +1,55 @@
 #!/usr/bin/env python3
-"""Write one pitch for the 1 kg high-protein pizza to /output/entry.txt.
+"""Pitch the 1 kg High-Protein Pizza (make.fun entry).
 
-The pitch is a single short text (421 characters) arguing why a home cook
-should bake a whole kilo of high-protein pizza tonight: a chicken-breast
-crust, passata, low-fat mozzarella and lean toppings, with the protein
-numbers named and the eating sold as a cheat meal that works like a meal
-plan. Standard library only, deterministic: the same text, byte for byte,
-on every run. No network, no input files.
+Writes the entry pitch to /output/entry.txt
+(or $MAKEFUN_OUTPUT_DIR/entry.txt when set).
+Standard library only; deterministic.
 """
 
-from pathlib import Path
+import os
+import sys
 
-PITCH = (
-    "One kilo of pizza, 120 grams of protein, zero guilt. Blitz 500 g chicken breast "
-    "into a thin crust and bake it crisp, spread 200 g passata, then 150 g low-fat mozzarella "
-    "that still pulls a proper stretch, plus turkey pepperoni, mushrooms and red onion. "
-    "Twenty minutes at 220\u00b0C and you are slicing a whole kilo that eats like a cheat meal "
-    "and works like a meal plan. Bake it tonight \u2014 your gains will send a thank-you card."
+ENTRY_TEXT = (
+    "One kilo of pizza, 120 grams of protein, zero guilt. "
+    "Blitz 500 g chicken breast into a thin crust and bake it crisp, "
+    "spread 200 g passata, then 150 g low-fat mozzarella that still pulls "
+    "a proper stretch, plus turkey pepperoni, mushrooms and red onion. "
+    "Twenty minutes at 220\u00b0C and you are slicing a whole kilo that eats "
+    "like a cheat meal and works like a meal plan. "
+    "Bake it tonight \u2014 your gains will send a thank-you card."
 )
 
+MIN_CHARS = 1
+MAX_CHARS = 600
 
-def main() -> None:
-    # Guard the gate: UTF-8 text of 1 to 600 characters, not only whitespace.
-    if not 1 <= len(PITCH) <= 600:
-        raise ValueError(f"pitch is {len(PITCH)} chars, must be 1-600")
-    if not PITCH.strip():
-        raise ValueError("pitch must not be only whitespace")
-    out = Path("/output/entry.txt")
-    out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(PITCH, encoding="utf-8")
+
+def main() -> int:
+    text = ENTRY_TEXT
+    if not (MIN_CHARS <= len(text) <= MAX_CHARS):
+        print(
+            "entry text is %d chars, outside the 1-600 gate" % len(text),
+            file=sys.stderr,
+        )
+        return 1
+
+    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+    os.makedirs(out_dir, exist_ok=True)
+    out_path = os.path.join(out_dir, "entry.txt")
+
+    data = text.encode("utf-8")
+    with open(out_path, "wb") as f:
+        f.write(data)
+
+    # Read-back verification: the written file must be byte-identical.
+    with open(out_path, "rb") as f:
+        written = f.read()
+    if written != data:
+        print("read-back verification failed: entry.txt differs", file=sys.stderr)
+        return 1
+
+    print("wrote %d bytes (%d chars) to %s" % (len(data), len(text), out_path))
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())

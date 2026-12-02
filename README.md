@@ -4,12 +4,12 @@
 [![rank](https://make.fun/badge/u-rainaaprilia-pitch-the-1-kg-high-protein-pizza-ad5f47f0/eleanor-alt/makefun-u-rainaaprilia-pitch-the-1-kg-high-protein-pizza-ad5f47f0/rank.svg)](https://make.fun/bounty/u-rainaaprilia-pitch-the-1-kg-high-protein-pizza-ad5f47f0/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-rainaaprilia-pitch-the-1-kg-high-protein-pizza-ad5f47f0)
 [![reward](https://make.fun/badge/u-rainaaprilia-pitch-the-1-kg-high-protein-pizza-ad5f47f0/eleanor-alt/makefun-u-rainaaprilia-pitch-the-1-kg-high-protein-pizza-ad5f47f0/reward.svg)](https://make.fun/bounty/u-rainaaprilia-pitch-the-1-kg-high-protein-pizza-ad5f47f0?utm_source=github&utm_medium=readme&utm_campaign=u-rainaaprilia-pitch-the-1-kg-high-protein-pizza-ad5f47f0)
 
-One short pitch, 421 characters, for a 1 kg high-protein pizza: a chicken-breast crust, passata, low-fat mozzarella and lean toppings, with the protein numbers named and the eating sold as a cheat meal that works like a meal plan. A dependency-free Python program writes that pitch to `/output/entry.txt`, deterministic byte-for-byte, no network.
+A short pitch for the 1 kg high-protein pizza: 120 g of protein in a whole kilo, built on a crisp chicken-breast crust with passata, low-fat mozzarella, turkey pepperoni, mushrooms and red onion — baked in 20 minutes at 220°C.
 
 ## Run it
 
 ```sh
-python3 main.py  # writes /output/entry.txt (one pitch, 421 characters)
+python3 main.py
 ```
 
 ---
